@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore overseas learning trips to Tokyo, Seoul and Singapore.">
+  <title>Explore Overseas Learning Trips | The Global Classroom</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="The Global Classroom - home">
+        <span class="brand-mark" aria-hidden="true">🌐</span>
+        <span>The Global Classroom</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-list">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trips.html" aria-current="page">Explore Trips</a></li>
+          <li><a href="trip-details.html">Trip Details</a></li>
+          <li><a href="assistant.html">AI Assistant</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="sample-banner" role="note">
+    <div class="container"><strong>Sample content:</strong> The trip information on this website is placeholder content for demonstration. Confirm real dates, flights, documents and emergency contacts with your lecturer or trip coordinator.</div>
+  </div>
+
+  <main id="main">
+    <section class="page-banner" aria-labelledby="trips-heading">
+      <div class="container">
+        <h1 id="trips-heading">Explore Overseas Learning Trips</h1>
+        <p>Browse our sample overseas learning trips (placeholder information), then choose one to see its details.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="trip-list-heading">
+      <div class="container">
+        <h2 class="sr-only" id="trip-list-heading">Available trips</h2>
+
+        <form class="toolbar" role="search" aria-label="Search and filter trips" onsubmit="return false">
+          <label for="trip-search" class="sr-only">Search trips</label>
+          <input type="search" id="trip-search" placeholder="Search by trip, focus or company…">
+
+          <label for="trip-destination" class="sr-only">Filter by destination</label>
+          <select id="trip-destination">
+            <option value="">All destinations</option>
+          </select>
+        </form>
+
+        <p id="trip-status" class="section-intro" role="status"></p>
+
+        <div class="grid" id="trip-list">
+          <p>Loading trips…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>The Global Classroom</strong> &ndash; helping students prepare for overseas learning trips.</p>
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong> The trip information on this website and from the AI assistant is sample content and may be incomplete or out of date.
+        Always verify important information, such as dates, flight times, documents and emergency contacts, with your lecturer or trip coordinator before you travel.
+        In an emergency, contact your lecturer or the official emergency contact immediately.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

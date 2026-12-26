@@ -1,0 +1,210 @@
+{
+  "_note": "SAMPLE DATA ONLY. Dates, flights, itineraries, company visits, contacts and FAQs are placeholder content. Replace with approved trip information from project_data/. Fields marked To be confirmed must be filled in by the trip coordinator.",
+  "lastUpdated": "To be confirmed",
+  "trips": [
+    {
+      "id": "tokyo",
+      "destination": "Tokyo, Japan",
+      "country": "Japan",
+      "icon": "🗼",
+      "title": "Tokyo Technology Learning Trip",
+      "summary": "Explore how Japanese companies use robotics, automation and smart technology.",
+      "focus": "Robotics, automation and smart technology",
+      "overview": "A five-day learning trip to Tokyo exploring how Japanese companies use robotics, automation and smart technology. Students visit an industry partner, join a guided session on automation in daily life, and reflect on what they learn through group activities.",
+      "dates": "15 – 19 March 2027 (placeholder)",
+      "duration": "5 days, 4 nights (sample)",
+      "flight": {
+        "departure": "Day 1, 15 Mar 2027 – departs 00:05, arrives Tokyo Haneda (HND) (placeholder)",
+        "return": "Day 5, 19 Mar 2027 – departs Tokyo Haneda (HND) 10:30 (placeholder)",
+        "airportReporting": "3 hours before departure, at the group meeting point (placeholder)",
+        "baggage": "1 checked bag (20 kg) and 1 cabin bag (7 kg) (placeholder allowance)",
+        "details": "Sample flight XX000. Final flight details will be shared by the trip coordinator."
+      },
+      "itinerary": [
+        { "day": "Day 1", "title": "Departure and arrival", "details": "Meet at the airport, check in as a group and fly to Tokyo. Hotel check-in and a short orientation walk." },
+        { "day": "Day 2", "title": "Company visit: robotics and automation", "details": "Morning briefing and factory floor tour at a robotics company, followed by a Q and A with engineers." },
+        { "day": "Day 3", "title": "Smart technology and city learning", "details": "Visit a technology showcase centre, then work in groups on a short reflection task." },
+        { "day": "Day 4", "title": "Cultural learning and free time", "details": "Guided visit to a cultural site in the morning. Free time in the afternoon with a group check-in at 18:00." },
+        { "day": "Day 5", "title": "Reflection and return", "details": "Hotel check-out, final group reflection and transfer to the airport for the flight home." }
+      ],
+      "companyVisits": [
+        {
+          "name": "Example: visit to a robotics and automation company",
+          "details": "A guided tour of the automation lab and production line, with a talk on how robots improve safety and efficiency. Company name and details are placeholders.",
+          "schedule": "Day 2, 09:30 – 12:30 (placeholder)",
+          "dressCode": "Smart casual. Closed shoes are required.",
+          "prepare": [
+            "Read about the company and its products before the visit",
+            "Prepare at least one question for the Q and A session",
+            "Bring a notebook and pen; ask before taking photos"
+          ]
+        }
+      ],
+      "accommodation": "To be confirmed",
+      "transport": "To be confirmed",
+      "documents": [
+        "Valid passport (check the validity requirement with your trip coordinator)",
+        "Printed or digital copy of your itinerary",
+        "Any visa or travel documents required for your destination"
+      ],
+      "packing": [
+        "Passport and travel documents",
+        "Laptop and charger (confirm with your lecturer)",
+        "Power adapter",
+        "Comfortable walking shoes",
+        "Smart casual clothing for company visits",
+        "Personal medication",
+        "Reusable water bottle",
+        "Light jacket or umbrella for changeable weather"
+      ],
+      "emergency": {
+        "contact": "Official trip emergency line: +00 0000 0000 (placeholder)",
+        "lecturer": "Lecturer in charge: name to be confirmed, +00 0000 0001 (placeholder)",
+        "local": "Japan: police 110, ambulance and fire 119 (verify with your coordinator)",
+        "note": "In an emergency, contact your lecturer or the official emergency contact immediately."
+      },
+      "faqs": [
+        { "question": "Do I need a visa?", "answer": "This depends on your passport. Check the requirements with your trip coordinator well before departure." },
+        { "question": "Can I use my phone overseas?", "answer": "Yes, but roaming charges may apply. Consider a travel eSIM or roaming plan." },
+        { "question": "Can I go out on my own during free time?", "answer": "Only during the free time shown in the itinerary, and in groups of at least two. Tell your lecturer where you are going." },
+        { "question": "What if I miss the group?", "answer": "Stay where you are, contact your lecturer on the emergency number and wait for instructions." }
+      ]
+    },
+    {
+      "id": "seoul",
+      "destination": "Seoul, South Korea",
+      "country": "South Korea",
+      "icon": "🏙️",
+      "title": "Seoul Digital Innovation Trip",
+      "summary": "See how South Korean teams build digital products, mobile apps and online services.",
+      "focus": "Digital innovation and software development",
+      "overview": "A five-day learning trip to Seoul exploring how South Korean teams build digital products, mobile apps and online services. Students visit a software company, learn about product design and agile teamwork, and share what they learn in a group presentation.",
+      "dates": "21 – 25 June 2027 (placeholder)",
+      "duration": "5 days, 4 nights (sample)",
+      "flight": {
+        "departure": "Day 1, 21 Jun 2027 – departs 08:10, arrives Seoul Incheon (ICN) (placeholder)",
+        "return": "Day 5, 25 Jun 2027 – departs Seoul Incheon (ICN) 14:20 (placeholder)",
+        "airportReporting": "3 hours before departure, at the group meeting point (placeholder)",
+        "baggage": "1 checked bag (20 kg) and 1 cabin bag (7 kg) (placeholder allowance)",
+        "details": "Sample flight XX000. Final flight details will be shared by the trip coordinator."
+      },
+      "itinerary": [
+        { "day": "Day 1", "title": "Departure and arrival", "details": "Meet at the airport, fly to Seoul, check in to the hotel and join a short orientation." },
+        { "day": "Day 2", "title": "Company visit: software and mobile apps", "details": "Briefing and studio tour at a software company, followed by a product demo and Q and A." },
+        { "day": "Day 3", "title": "Digital innovation workshop", "details": "Hands-on workshop on user-centred design with local students, then a group reflection." },
+        { "day": "Day 4", "title": "Cultural learning and free time", "details": "Guided visit to a cultural site in the morning. Free time in the afternoon with a group check-in at 18:00." },
+        { "day": "Day 5", "title": "Reflection and return", "details": "Hotel check-out, group presentations and transfer to the airport for the flight home." }
+      ],
+      "companyVisits": [
+        {
+          "name": "Example: visit to a software and mobile app company",
+          "details": "A tour of the product studio and a talk on how app teams plan, build and test digital services. Company name and details are placeholders.",
+          "schedule": "Day 2, 10:00 – 13:00 (placeholder)",
+          "dressCode": "Smart casual.",
+          "prepare": [
+            "Try the best-known app from the company, if available, and note your feedback",
+            "Prepare at least one question about teamwork or product design",
+            "Bring a notebook and pen; ask before taking photos"
+          ]
+        }
+      ],
+      "accommodation": "To be confirmed",
+      "transport": "To be confirmed",
+      "documents": [
+        "Valid passport (check the validity requirement with your trip coordinator)",
+        "Printed or digital copy of your itinerary",
+        "Any visa or travel documents required for your destination"
+      ],
+      "packing": [
+        "Passport and travel documents",
+        "Laptop and charger (confirm with your lecturer)",
+        "Power adapter",
+        "Comfortable walking shoes",
+        "Smart casual clothing for company visits",
+        "Personal medication",
+        "Reusable water bottle",
+        "Light layers; the weather can change between morning and evening"
+      ],
+      "emergency": {
+        "contact": "Official trip emergency line: +00 0000 0000 (placeholder)",
+        "lecturer": "Lecturer in charge: name to be confirmed, +00 0000 0001 (placeholder)",
+        "local": "South Korea: police 112, ambulance and fire 119 (verify with your coordinator)",
+        "note": "In an emergency, contact your lecturer or the official emergency contact immediately."
+      },
+      "faqs": [
+        { "question": "Do I need a visa?", "answer": "This depends on your passport. Check the requirements with your trip coordinator well before departure." },
+        { "question": "Do I need to bring my laptop?", "answer": "Confirm with your lecturer. A laptop may be needed for the workshop." },
+        { "question": "Can I go out on my own during free time?", "answer": "Only during the free time shown in the itinerary, and in groups of at least two. Tell your lecturer where you are going." },
+        { "question": "What if I miss the group?", "answer": "Stay where you are, contact your lecturer on the emergency number and wait for instructions." }
+      ]
+    },
+    {
+      "id": "singapore",
+      "destination": "Singapore",
+      "country": "Singapore",
+      "icon": "🌆",
+      "title": "Singapore Industry Discovery Trip",
+      "summary": "Discover how industry in Singapore applies IT, data and smart-nation solutions.",
+      "focus": "Industry practice in IT and data solutions",
+      "overview": "A five-day learning trip to Singapore exploring how industry applies IT, data and smart-nation solutions. Students visit a regional IT and data services company, attend a talk on data-driven services and complete a short group challenge.",
+      "dates": "6 – 10 September 2027 (placeholder)",
+      "duration": "5 days, 4 nights (sample)",
+      "flight": {
+        "departure": "Day 1, 6 Sep 2027 – departs 09:00, arrives Singapore Changi (SIN) (placeholder)",
+        "return": "Day 5, 10 Sep 2027 – departs Singapore Changi (SIN) 16:00 (placeholder)",
+        "airportReporting": "3 hours before departure, at the group meeting point (placeholder)",
+        "baggage": "1 checked bag (20 kg) and 1 cabin bag (7 kg) (placeholder allowance)",
+        "details": "Sample flight XX000. Final flight details will be shared by the trip coordinator."
+      },
+      "itinerary": [
+        { "day": "Day 1", "title": "Departure and arrival", "details": "Meet at the airport, travel as a group, check in to the hotel and join a short orientation." },
+        { "day": "Day 2", "title": "Company visit: IT and data services", "details": "Briefing and office tour at a regional IT company, followed by a talk on data solutions and a Q and A." },
+        { "day": "Day 3", "title": "Smart-nation learning", "details": "Visit a smart-nation showcase, then complete a short group challenge on data-driven services." },
+        { "day": "Day 4", "title": "Cultural learning and free time", "details": "Guided visit to a heritage area in the morning. Free time in the afternoon with a group check-in at 18:00." },
+        { "day": "Day 5", "title": "Reflection and return", "details": "Hotel check-out, final group reflection and transfer to the airport." }
+      ],
+      "companyVisits": [
+        {
+          "name": "Example: visit to a regional IT and data services company",
+          "details": "A talk and office tour covering how the company turns data into services for clients across the region. Company name and details are placeholders.",
+          "schedule": "Day 2, 09:30 – 12:30 (placeholder)",
+          "dressCode": "Smart casual. Offices are air-conditioned, so bring a light layer.",
+          "prepare": [
+            "Read about the company and the industries it serves",
+            "Prepare at least one question about careers in IT and data",
+            "Bring a notebook and pen; ask before taking photos"
+          ]
+        }
+      ],
+      "accommodation": "To be confirmed",
+      "transport": "To be confirmed",
+      "documents": [
+        "Valid passport (check the validity requirement with your trip coordinator)",
+        "Printed or digital copy of your itinerary",
+        "Any visa or travel documents required for your destination"
+      ],
+      "packing": [
+        "Passport and travel documents",
+        "Laptop and charger (confirm with your lecturer)",
+        "Power adapter",
+        "Comfortable walking shoes",
+        "Smart casual clothing for company visits",
+        "Personal medication",
+        "Reusable water bottle",
+        "Light, breathable clothing and a compact umbrella for sudden rain"
+      ],
+      "emergency": {
+        "contact": "Official trip emergency line: +00 0000 0000 (placeholder)",
+        "lecturer": "Lecturer in charge: name to be confirmed, +00 0000 0001 (placeholder)",
+        "local": "Singapore: police 999, ambulance and fire 995 (verify with your coordinator)",
+        "note": "In an emergency, contact your lecturer or the official emergency contact immediately."
+      },
+      "faqs": [
+        { "question": "Do I need a visa?", "answer": "This depends on your passport. Check the requirements with your trip coordinator well before departure." },
+        { "question": "What should I wear to the company visit?", "answer": "Smart casual clothing and closed shoes. Offices can be cold, so bring a light layer." },
+        { "question": "Can I go out on my own during free time?", "answer": "Only during the free time shown in the itinerary, and in groups of at least two. Tell your lecturer where you are going." },
+        { "question": "What if I miss the group?", "answer": "Stay where you are, contact your lecturer on the emergency number and wait for instructions." }
+      ]
+    }
+  ]
+}
