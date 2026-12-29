@@ -290,6 +290,64 @@ ul.benefit-list, ol.stages { list-style: none; margin: 0; padding: 0; }
   .msg { max-width: 92%; }
 }
 
+/* ---------- Compare trips page ---------- */
+.compare-controls {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 1.5rem;
+  background: var(--white);
+  padding: 1.2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.compare-field { display: flex; flex-direction: column; gap: .4rem; }
+.compare-field label { font-weight: 700; color: var(--navy); }
+.compare-field select {
+  min-height: 44px;
+  padding: .7rem 1rem;
+  border: 2px solid var(--blue-soft);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--white);
+  color: var(--text);
+}
+.compare-field select:focus { border-color: var(--navy); outline: 3px solid var(--orange); outline-offset: 1px; }
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+.compare-table th, .compare-table td {
+  padding: 1rem 1.2rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--blue-soft);
+}
+.compare-table thead th {
+  background: var(--navy);
+  color: var(--white);
+  font-size: 1.05rem;
+}
+.compare-table thead th:first-child { width: 22%; background: var(--navy-light); }
+.compare-table tbody th { color: var(--navy); background: #f7faff; font-weight: 700; }
+.compare-table ul { margin: 0; padding-left: 1.1rem; }
+.compare-actions {
+  display: flex;
+  gap: .8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
 /* ---------- Accessibility: reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
