@@ -33,9 +33,8 @@
   }
 
   function isEmergencyQuestion(question) {
-    return /\b(emergency|lost passport|stolen|hospital|ambulance|police|injured|sick|unwell|fever|danger|miss the group|missed flight)\b/i.test(question);
-  }
-
+  return /\b(emergency|stolen|hospital|ambulance|police|injured|sick|unwell|fever|danger|miss(ed|ing)?\s+(the\s+)?(group|flight))\b|(los[et]|missing)\s+(my\s+)?passport/i.test(question);
+}
   // Grounded local fallback (used only if N8N_WEBHOOK_URL is empty or unreachable)
   function localFallbackReply(question, tripId) {
     var q = question.toLowerCase();
