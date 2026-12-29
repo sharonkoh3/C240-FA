@@ -176,7 +176,63 @@
     return wrap;
   }
 
-  function renderDetails(trip, container) {
+  function packingChecklist(trip) {
+    var storageKey = "gc_packing_" + trip.id;
+    var saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    } catch (e) { saved = {}; }
+
+    var wrap = el("div");
+    var status = el("span", { "class": "checklist-status" });
+    var resetBtn = el("button", { type: "button", "class": "checklist-reset", text: "Reset" });
+    var header = el("div", { "class": "checklist-header" }, [status, resetBtn]);
+
+    var fill = el("div", { "class": "progress-fill" });
+    var track = el("div", { "class": "progress-track", "aria-hidden": "true" }, [fill]);
+    var list = el("ul", { "class": "checklist" });
+
+    var items = trip.packing || [];
+    var checkboxes = [];
+
+    function updateProgress() {
+      var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+      var total = items.length;
+      var pct = total ? Math.round((done / total) * 100) : 0;
+      status.textContent = done + " of " + total + " packed (" + pct + "%)";
+      fill.style.width = pct + "%";
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    items.forEach(function (item, idx) {
+      var cb = el("input", { type: "checkbox" });
+      cb.checked = Boolean(saved[idx]);
+      cb.addEventListener("change", function () {
+        saved[idx] = cb.checked;
+        updateProgress();
+      });
+      checkboxes.push(cb);
+
+      var label = el("label", {}, [cb, el("span", { text: item })]);
+      list.appendChild(el("li", {}, [label]));
+    });
+
+    resetBtn.addEventListener("click", function () {
+      saved = {};
+      checkboxes.forEach(function (cb) { cb.checked = false; });
+      updateProgress();
+    });
+
+    updateProgress();
+    wrap.appendChild(header);
+    wrap.appendChild(track);
+    wrap.appendChild(list);
+    return wrap;
+  }
+
+  function renderDetails(trip, allTrips, container) {
     document.title = trip.destination + " | The Global Classroom";
     document.getElementById("trip-title").textContent = trip.title;
     document.getElementById("trip-subtitle").textContent = "Destination: " + trip.destination;
@@ -196,30 +252,84 @@
         "Confirm the real details with your trip coordinator."
     }));
 
+    // Trip switcher + quick-jump navigation bar
+    var switcherSelect = el("select", { id: "detail-trip-select" });
+    allTrips.forEach(function (t) {
+      var opt = el("option", { value: t.id, text: t.title });
+      if (t.id === trip.id) opt.selected = true;
+      switcherSelect.appendChild(opt);
+    });
+    switcherSelect.addEventListener("change", function () {
+      window.location.href = "trip-details.html?id=" + encodeURIComponent(switcherSelect.value);
+    });
+
+    var switcher = el("div", { "class": "detail-switcher" }, [
+      el("label", { "for": "detail-trip-select", text: "Trip:" }),
+      switcherSelect
+    ]);
+
+    var jumps = el("nav", { "class": "jump-links", "aria-label": "Jump to section" }, [
+      el("a", { "class": "jump-link", href: "#sec-overview", text: "Overview" }),
+      el("a", { "class": "jump-link", href: "#sec-itinerary", text: "Itinerary" }),
+      el("a", { "class": "jump-link", href: "#sec-flights", text: "Flights" }),
+      el("a", { "class": "jump-link", href: "#sec-packing", text: "Packing" }),
+      el("a", { "class": "jump-link", href: "#sec-visits", text: "Company Visit" }),
+      el("a", { "class": "jump-link emergency-link", href: "#sec-emergency", text: "Emergency" }),
+      el("a", { "class": "jump-link", href: "#sec-faqs", text: "FAQs" })
+    ]);
+
+    container.appendChild(el("div", { "class": "detail-toolbar" }, [switcher, jumps]));
+
     var grid = el("div", { "class": "detail-grid" });
-    grid.appendChild(panel("Trip dates", infoList([
-      ["Dates", trip.dates], ["Duration", trip.duration]
-    ])));
+
+    var logisticsPanel = panel("Dates & logistics", infoList([
+      ["Dates", trip.dates],
+      ["Duration", trip.duration],
+      ["Accommodation", trip.accommodation || "To be confirmed"],
+      ["Local transport", trip.transport || "To be confirmed"]
+    ]));
+    logisticsPanel.id = "sec-overview";
+    grid.appendChild(logisticsPanel);
+
     grid.appendChild(panel("Trip overview", el("p", { text: trip.overview })));
-    grid.appendChild(panel("Day-by-day itinerary", timeline, "wide"));
-    grid.appendChild(panel("Flight information", infoList([
+
+    var itineraryPanel = panel("Day-by-day itinerary", timeline, "wide");
+    itineraryPanel.id = "sec-itinerary";
+    grid.appendChild(itineraryPanel);
+
+    var flightsPanel = panel("Flight information", infoList([
       ["Outbound", trip.flight.departure],
       ["Return", trip.flight.return],
       ["Airport reporting", trip.flight.airportReporting],
       ["Baggage", trip.flight.baggage],
       ["Notes", trip.flight.details]
-    ])));
-    grid.appendChild(panel("Packing list", bulletList(trip.packing)));
-    grid.appendChild(panel("Company visit briefing", visitBriefing(trip.companyVisits), "wide"));
+    ]));
+    flightsPanel.id = "sec-flights";
+    grid.appendChild(flightsPanel);
+
+    var packingPanel = panel("Interactive packing checklist", packingChecklist(trip));
+    packingPanel.id = "sec-packing";
+    grid.appendChild(packingPanel);
+
+    grid.appendChild(panel("Required documents", bulletList(trip.documents || [])));
+
+    var visitsPanel = panel("Company visit briefing", visitBriefing(trip.companyVisits), "wide");
+    visitsPanel.id = "sec-visits";
+    grid.appendChild(visitsPanel);
 
     var emergency = panel("Emergency contacts", infoList([
       ["Official contact", trip.emergency.contact],
       ["Lecturer", trip.emergency.lecturer],
       ["Local services", trip.emergency.local]
     ]), "emergency");
+    emergency.id = "sec-emergency";
     emergency.appendChild(el("p", { text: trip.emergency.note }));
     grid.appendChild(emergency);
-    grid.appendChild(panel("Frequently asked questions", faqList(trip.faqs)));
+
+    var faqPanel = panel("Frequently asked questions", faqList(trip.faqs));
+    faqPanel.id = "sec-faqs";
+    grid.appendChild(faqPanel);
+
     container.appendChild(grid);
 
     var cta = el("p", { "class": "detail-cta" }, [
@@ -233,14 +343,13 @@
     if (!container) return;
     var id = new URLSearchParams(window.location.search).get("id");
     loadTrips().then(function (trips) {
-      // Reached from the nav bar without choosing a trip: show the first sample trip.
       var trip = id ? trips.filter(function (t) { return t.id === id; })[0] : trips[0];
       if (!trip) {
         document.getElementById("trip-title").textContent = "Trip not found";
         showError(container, "We could not find that trip. Please choose one from the trips page.");
         return;
       }
-      renderDetails(trip, container);
+      renderDetails(trip, trips, container);
     }).catch(function () { showError(container, LOAD_ERROR); });
   }
 
@@ -338,7 +447,7 @@
       renderComparison();
     }).catch(function () { showError(output, LOAD_ERROR); });
   }
-  
+
   // Shared with assistant.js
   window.GlobalClassroom = { loadTrips: loadTrips, LOAD_ERROR: LOAD_ERROR };
 
