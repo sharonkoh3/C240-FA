@@ -6,6 +6,7 @@
   var VERIFY_NOTE = "\n\nThis is sample information. Please confirm it with your lecturer or trip coordinator.";
 
   var DEFAULT_RESPONSE = "Sorry, I do not understand that question. Try asking about packing, the itinerary, emergency contacts, flights or company visits." + VERIFY_NOTE;
+  var N8N_WEBHOOK_URL = "https://n8n.aailab.cloud/webhook/global-classroom-chat";
 
   // Keywords for each topic. The first topic with a matching keyword wins.
   var KEYWORDS = [
