@@ -244,6 +244,101 @@
     }).catch(function () { showError(container, LOAD_ERROR); });
   }
 
+  // ---------- Compare trips ----------
+  function initComparePage() {
+    var selectA = document.getElementById("compare-a");
+    var selectB = document.getElementById("compare-b");
+    var output = document.getElementById("compare-output");
+    if (!selectA || !selectB || !output) return;
+
+    loadTrips().then(function (trips) {
+      if (trips.length < 2) {
+        showError(output, "At least two trips are needed for comparison.");
+        return;
+      }
+
+      trips.forEach(function (t) {
+        selectA.appendChild(el("option", { value: t.id, text: t.title }));
+        selectB.appendChild(el("option", { value: t.id, text: t.title }));
+      });
+      selectA.selectedIndex = 0;
+      selectB.selectedIndex = 1;
+
+      function findTrip(id) {
+        return trips.filter(function (t) { return t.id === id; })[0] || trips[0];
+      }
+
+      function renderComparison() {
+        var tripA = findTrip(selectA.value);
+        var tripB = findTrip(selectB.value);
+        output.textContent = "";
+
+        if (tripA.id === tripB.id) {
+          output.appendChild(el("div", {
+            "class": "notice",
+            text: "You selected the same trip twice. Pick two different trips to compare them side by side."
+          }));
+        }
+
+        var rows = [
+          ["Destination", tripA.destination, tripB.destination],
+          ["Dates & Duration", tripA.dates + " (" + tripA.duration + ")", tripB.dates + " (" + tripB.duration + ")"],
+          ["Learning Focus", tripA.focus || tripA.summary, tripB.focus || tripB.summary],
+          ["Company Visit", visitExample(tripA), visitExample(tripB)],
+          ["Outbound Flight", tripA.flight.departure, tripB.flight.departure],
+          ["Accommodation", tripA.accommodation || "To be confirmed", tripB.accommodation || "To be confirmed"],
+          ["Required Documents", bulletList(tripA.documents || []), bulletList(tripB.documents || [])],
+          ["Packing Highlights", bulletList((tripA.packing || []).slice(0, 4)), bulletList((tripB.packing || []).slice(0, 4))]
+        ];
+
+        var thead = el("thead", {}, [
+          el("tr", {}, [
+            el("th", { scope: "col", text: "Category" }),
+            el("th", { scope: "col", text: tripA.icon + " " + tripA.title }),
+            el("th", { scope: "col", text: tripB.icon + " " + tripB.title })
+          ])
+        ]);
+
+        var tbody = el("tbody", {}, rows.map(function (r) {
+          var tdA = el("td");
+          var tdB = el("td");
+          if (typeof r[1] === "string") tdA.textContent = r[1]; else tdA.appendChild(r[1]);
+          if (typeof r[2] === "string") tdB.textContent = r[2]; else tdB.appendChild(r[2]);
+          return el("tr", {}, [
+            el("th", { scope: "row", text: r[0] }),
+            tdA,
+            tdB
+          ]);
+        }));
+
+        var table = el("table", { "class": "compare-table" }, [thead, tbody]);
+        output.appendChild(el("div", { "class": "table-wrap" }, [table]));
+
+        output.appendChild(el("div", { "class": "compare-actions" }, [
+          el("a", {
+            "class": "btn btn-primary",
+            href: "trip-details.html?id=" + encodeURIComponent(tripA.id),
+            text: "View " + tripA.destination + " Details"
+          }),
+          el("a", {
+            "class": "btn btn-primary",
+            href: "trip-details.html?id=" + encodeURIComponent(tripB.id),
+            text: "View " + tripB.destination + " Details"
+          }),
+          el("a", {
+            "class": "btn btn-primary",
+            href: "assistant.html?compare=" + encodeURIComponent(tripA.id + "," + tripB.id),
+            text: "Ask AI to Compare These Trips"
+          })
+        ]));
+      }
+
+      selectA.addEventListener("change", renderComparison);
+      selectB.addEventListener("change", renderComparison);
+      renderComparison();
+    }).catch(function () { showError(output, LOAD_ERROR); });
+  }
+  
   // Shared with assistant.js
   window.GlobalClassroom = { loadTrips: loadTrips, LOAD_ERROR: LOAD_ERROR };
 
