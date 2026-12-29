@@ -13,6 +13,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="The Global Classroom - home">
+        <!-- Media Lead slot: when Jeremy provides logo.png, replace the span below with:
+             <img class="brand-logo" src="images/logo.png" alt="The Global Classroom logo"> -->
         <span class="brand-mark" aria-hidden="true">🌐</span>
         <span>The Global Classroom</span>
       </a>
@@ -30,6 +32,7 @@
       </nav>
     </div>
   </header>
+
   <div class="sample-banner" role="note">
     <div class="container"><strong>Sample content:</strong> The trip information on this website is placeholder content for demonstration. Confirm real dates, flights, documents and emergency contacts with your lecturer or trip coordinator.</div>
   </div>
@@ -38,35 +41,72 @@
     <section class="page-banner">
       <div class="container">
         <h1>Ask the Global Classroom Assistant</h1>
-        <p>The assistant helps students find trip-related information, such as packing, the itinerary, emergency contacts, flights and company visits.</p>
+        <p>Get quick answers on packing, itineraries, flights, company visits, trip comparisons and emergency contacts.</p>
       </div>
     </section>
 
     <section class="section alt">
       <div class="container">
-        <div class="notice">The assistant gives sample answers based on placeholder trip information. Verify anything important with your lecturer or trip coordinator.</div>
+        <div class="notice">The assistant provides AI-generated responses based on approved trip data on this site. Always verify important travel details with your lecturer or trip coordinator.</div>
 
-        <div class="chat-box">
-          <div class="chat-controls">
-            <label for="chat-trip">Trip:</label>
-            <select id="chat-trip"></select>
+        <div class="chat-layout">
+          <div class="chat-box">
+            <div class="chat-header">
+              <div class="chat-identity">
+                <div class="chat-avatar" aria-hidden="true">
+                  <!-- Media Lead slot: drop Jeremy's Adobe Express avatar at images/avatar.png -->
+                  <img src="images/avatar.png" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                  <span class="avatar-fallback">AI</span>
+                </div>
+                <div>
+                  <div class="chat-title-row">
+                    <strong>Global Classroom Assistant</strong>
+                    <span class="ai-badge">AI Assistant</span>
+                  </div>
+                  <p class="chat-subtitle">24/7 trip preparation &amp; in-country helper</p>
+                </div>
+              </div>
+              <div class="chat-header-actions">
+                <a class="btn-small" id="chat-trip-link" href="trip-details.html">View Trip Details</a>
+                <button class="btn-small" id="chat-clear" type="button">Clear Chat</button>
+              </div>
+            </div>
+
+            <div class="chat-controls">
+              <label for="chat-trip">Context:</label>
+              <select id="chat-trip"></select>
+            </div>
+
+            <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+            <div class="suggestions" id="suggestions" role="group" aria-label="Suggested questions">
+              <button type="button" class="chip">What should I pack?</button>
+              <button type="button" class="chip">What is the itinerary?</button>
+              <button type="button" class="chip">Who should I contact in an emergency?</button>
+              <button type="button" class="chip">What company will we visit?</button>
+              <button type="button" class="chip">What are the flight details?</button>
+              <button type="button" class="chip">Compare Tokyo and Seoul trips</button>
+            </div>
+
+            <form class="chat-form" id="chat-form" autocomplete="off">
+              <label for="chat-input" class="sr-only">Your question</label>
+              <input type="text" id="chat-input" placeholder="Type your question…" required>
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
           </div>
 
-          <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation"></div>
-
-          <div class="suggestions" id="suggestions" role="group" aria-label="Suggested questions">
-            <button type="button" class="chip">What should I pack?</button>
-            <button type="button" class="chip">What is the itinerary?</button>
-            <button type="button" class="chip">Who should I contact in an emergency?</button>
-            <button type="button" class="chip">What company will we visit?</button>
-            <button type="button" class="chip">What are the flight details?</button>
-          </div>
-
-          <form class="chat-form" id="chat-form" autocomplete="off">
-            <label for="chat-input" class="sr-only">Your question</label>
-            <input type="text" id="chat-input" placeholder="Type your question…" required>
-            <button class="btn btn-primary" type="submit">Send</button>
-          </form>
+          <aside class="side-note" aria-label="Assistant guide">
+            <h2>How this assistant helps</h2>
+            <ul>
+              <li>Select a specific trip—or choose <strong>All Trips (Compare)</strong> to compare destinations.</li>
+              <li>Ask about schedules, packing, documents, flights or company visits.</li>
+              <li>If info is missing or uncertain, the assistant will tell you and direct you to your lecturer.</li>
+            </ul>
+            <hr class="side-divider">
+            <h2>In an emergency</h2>
+            <p class="side-emergency">Do not rely only on a chatbot in an urgent situation. Contact your lecturer or local emergency services immediately.</p>
+            <a class="side-link" href="compare.html">Compare trips side by side →</a>
+          </aside>
         </div>
       </div>
     </section>

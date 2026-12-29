@@ -455,6 +455,96 @@ ul.benefit-list, ol.stages { list-style: none; margin: 0; padding: 0; }
   color: var(--muted);
 }
 
+/* ---------- Brand logo & AI assistant enhancements ---------- */
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--white);
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .8rem;
+  padding: .9rem 1rem;
+  background: var(--navy);
+  color: var(--white);
+}
+.chat-identity { display: flex; align-items: center; gap: .75rem; }
+.chat-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-weight: 800;
+  border: 2px solid var(--white);
+}
+.chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-fallback { font-size: .95rem; letter-spacing: .04em; }
+
+.chat-title-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ai-badge {
+  background: var(--orange);
+  color: var(--navy);
+  font-size: .72rem;
+  font-weight: 800;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.chat-subtitle { margin: 0; font-size: .82rem; color: var(--blue-soft); }
+
+.chat-header-actions { display: flex; gap: .45rem; flex-wrap: wrap; }
+.btn-small {
+  background: var(--navy-light);
+  color: var(--white);
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  padding: .35rem .8rem;
+  font-size: .82rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.btn-small:hover, .btn-small:focus-visible { background: var(--orange); color: var(--navy); border-color: var(--orange); }
+
+.msg-wrap { display: flex; flex-direction: column; gap: .25rem; }
+.msg-wrap.user { align-items: flex-end; }
+.msg-wrap.bot { align-items: flex-start; }
+
+.msg-feedback { display: flex; align-items: center; gap: .35rem; font-size: .78rem; color: var(--muted); padding-left: .2rem; }
+.fb-btn {
+  background: var(--white);
+  border: 1px solid var(--blue-soft);
+  border-radius: 999px;
+  padding: .15rem .55rem;
+  font-size: .78rem;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+}
+.fb-btn:hover, .fb-btn:focus-visible { border-color: var(--orange); background: #fff4e5; }
+.fb-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+.msg.typing { font-style: italic; color: var(--muted); }
+
+.side-divider { border: 0; border-top: 1px solid rgba(141, 169, 196, .35); margin: 1rem 0; }
+.side-emergency { font-size: .9rem; color: #ffd6d2; margin: 0 0 .8rem; }
+.side-link { color: var(--orange); font-weight: 700; text-decoration: none; font-size: .92rem; }
+.side-link:hover { color: var(--white); text-decoration: underline; }
+
 /* ---------- Accessibility: reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
