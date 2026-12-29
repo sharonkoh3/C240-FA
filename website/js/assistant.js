@@ -101,12 +101,15 @@
       return { reply: lines.join("\n") + VERIFY_NOTE, isEmergency: false };
     }
 
-    if (q.indexOf("company") !== -1 || q.indexOf("visit") !== -1) {
-      lines.push("Company visit for " + targetTrip.destination + " (Source: Company visit briefing):");
+    if (q.indexOf("company") !== -1 || q.indexOf("visit") !== -1 || q.indexOf("prepare") !== -1 || q.indexOf("preparation") !== -1 || q.indexOf("ready") !== -1) {
+      lines.push("Company visit & preparation for " + targetTrip.destination + " (Source: Company visit briefing):");
       targetTrip.companyVisits.forEach(function (v) {
         lines.push("• " + v.name + " (" + v.schedule + ")");
         lines.push("  Dress code: " + v.dressCode);
-        lines.push("  Details: " + v.details);
+        if (v.prepare && v.prepare.length) {
+          lines.push("  How to prepare:");
+          v.prepare.forEach(function (p) { lines.push("  - " + p); });
+        }
       });
       return { reply: lines.join("\n") + VERIFY_NOTE, isEmergency: false };
     }
